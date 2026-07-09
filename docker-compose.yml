@@ -1,0 +1,59 @@
+version: "3.8"
+
+services:
+  frontend-service:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: dev-frontend-services
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://backend-service:5000
+    volumes: 
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      - backend-service
+    networks:
+      - app-network
+
+  backend-service:
+    build: 
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: dev-backend-service
+    ports: 
+      - "5000:5000"
+    environment:
+      - DATABASE_URL=postgresql://dev_user:dev_password@postgres-db:5432/dev_resource_hub?schema=public
+      - PORT=5000
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+    depends_on:
+      - postgres-db
+    networks:
+      - app-network
+
+  postgres-db:
+    image: postgres:17-alpine
+    container_name: dev-postgres-db
+    environment:
+      - POSTGRES_USER=dev_user
+      - POSTGRES_PASSWORD=dev_password
+      - POSTGRES_DB=dev_resource_hub
+    ports: 
+      - "5432:5432"
+    volumes: 
+      - pg-data:/var/lib/postgresql/data
+    networks:
+      - app-network
+
+volumes: 
+  pg-data:
+    driver: local
+
+networks:
+  app-network: 
+    driver: bridge
