@@ -1,9 +1,9 @@
 FROM node:22-slim
-# Install OpenSSL (required by Prisma Client binary engines)
+# Install OpenSSL (required by prisma client binary engines)
 RUN apt-get update -y && apt-get install -y openssl && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
-# Copy package files first to leverage Docker cache layers
+# copy package files first to leverage Docker cache layers
 COPY package*.json ./
 # Install all dependencies
 RUN npm install
