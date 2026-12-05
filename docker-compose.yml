@@ -3,11 +3,11 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
-    container_name: dev-frontend-services
+    container_name: dev-frontend-service
     ports:
       - "3000:3000"
     environment:
-      - NEXT_PUBLIC_API_URL=http://backend-service:5000
+      - NEXT_PUBLIC_API_URL=http://localhost:5000/api
     volumes: 
       - ./frontend:/app
       - /app/node_modules
@@ -30,7 +30,8 @@ services:
       - ./backend:/app
       - /app/node_modules
     depends_on:
-      - postgres-db
+      postgres-db: 
+        condition: service_healthy
     networks:
       - app-network
 
@@ -47,6 +48,12 @@ services:
       - pg-data:/var/lib/postgresql/data
     networks:
       - app-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dev_user -d dev_resource_hub"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
 
 volumes: 
   pg-data:

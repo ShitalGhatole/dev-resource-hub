@@ -6,7 +6,7 @@ WORKDIR /app
 # copy package files first to leverage Docker cache layers
 COPY package*.json ./
 # Install all dependencies
-RUN npm install
+RUN npm ci
 # Copy the rest of your backend codebase
 COPY . .
 # Expose Fastify's default port

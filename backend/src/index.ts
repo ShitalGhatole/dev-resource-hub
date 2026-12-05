@@ -15,7 +15,7 @@ const fastify = Fastify({
 
 // 2. Register Cross-Origin Resource Sharing (CORS) for Frontend Integration
 await fastify.register(cors, {
-  // FIXED: Explicitly handle production vs development defaults safely
+  // handle production vs development defaults safely
   origin: process.env.NODE_ENV === 'production' 
     ? (process.env.CORS_ORIGIN ? process.env.CORS_ORIGIN.split(',') : false)
     : '*', 

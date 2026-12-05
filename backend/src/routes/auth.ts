@@ -124,7 +124,7 @@ export async function authRoutes(fastify: FastifyInstance) {
         where: { email }
       });
 
-      // Unified timing attack resistant check: if user doesn't exist OR is soft-deleted
+      // Reject missing or inactive accounts
       if (!user || !user.isActive) {
         return reply.status(401).send({
           success: false,
