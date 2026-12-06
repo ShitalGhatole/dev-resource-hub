@@ -3,6 +3,9 @@ import cors from '@fastify/cors';
 import { prisma } from './database.js';
 import { authPlugin } from './plugins/auth.js';
 import { authRoutes } from './routes/auth.js';
+import linkRoutes from './routes/link.js';
+import userRoutes from './routes/user.js';
+import tagsRoute from './routes/tags.js';
 
 // 1. Initialize Fastify with structured pino logger
 const fastify = Fastify({
@@ -29,6 +32,9 @@ await fastify.register(authPlugin);
 
 // 4. Register API Route Modules
 await fastify.register(authRoutes, { prefix: '/api/auth' });
+await fastify.register(linkRoutes, { prefix: '/api/links' });
+await fastify.register(userRoutes, { prefix: '/api/users' });
+await fastify.register(tagsRoute, { prefix: '/api/tags' });
 
 // 5. Basic Infrastructure Health Check Endpoint
 fastify.get('/health', async (request, reply) => {
