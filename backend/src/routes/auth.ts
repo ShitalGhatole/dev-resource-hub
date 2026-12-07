@@ -73,7 +73,7 @@ export async function authRoutes(fastify: FastifyInstance) {
       });
 
       // Sign JWT token
-      const token = fastify.jwt.sign({ 
+      const token = fastify.jwt.sign({
         userId: newUser.id, 
         role: newUser.role 
       });
