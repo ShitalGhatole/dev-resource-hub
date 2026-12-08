@@ -1,0 +1,71 @@
+@use '../../styles/variables' as *;
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-sm;
+  transition: box-shadow 0.2s ease;
+
+  &:hover {
+    box-shadow: $shadow-md;
+  }
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.title {
+  color: $color-text-primary;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.domain {
+  width: fit-content;
+  color: $color-primary;
+  font-size: 13px;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.description {
+  color: $color-text-secondary;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag {
+  padding: 4px 10px;
+  color: $color-primary;
+  background-color: rgba(99, 102, 241, 0.08);
+  border-radius: $radius-sm;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.stats {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-top: 12px;
+  border-top: 1px solid $color-border;
+  color: $color-text-secondary;
+  font-size: 13px;
+}

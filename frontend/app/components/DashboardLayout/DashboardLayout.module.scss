@@ -1,0 +1,70 @@
+@use '../../styles/variables' as *;
+
+.dashboard {
+  min-height: 100vh;
+  background-color: $color-background;
+}
+
+.sidebar {
+  display: none;
+}
+
+.content {
+  min-width: 0;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: $color-surface;
+  border-bottom: 1px solid $color-border;
+}
+
+.mobileFilters {
+  padding: 12px 16px;
+  background-color: $color-surface;
+  border-bottom: 1px solid $color-border;
+  overflow: hidden;
+}
+
+.main {
+  min-width: 0;
+  padding: 24px 16px 100px;
+}
+
+// Desktop layout
+@media (min-width: $breakpoint-lg) {
+  .dashboard {
+    display: grid;
+    grid-template-columns: $sidebar-width minmax(0, 1fr);
+  }
+
+  .sidebar {
+    display: block;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    background-color: $color-surface;
+    border-right: 1px solid $color-border;
+  }
+
+  .header {
+    height: 64px;
+  }
+
+  .mobileFilters {
+    display: none;
+  }
+
+  .main {
+    padding: 32px;
+  }
+}
+
+@media (min-width: $breakpoint-xl) {
+  .main {
+    padding: 36px;
+  }
+}

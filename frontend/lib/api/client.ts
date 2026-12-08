@@ -12,7 +12,12 @@ export async function apiRequest<T>(
 ): Promise<T> {
   const { method = 'GET', token, body } = options;
 
-  const response = await fetch(`${API_URL}${endpoint}`, {
+  const apiUrl =
+    typeof window === 'undefined'
+      ? process.env.INTERNAL_API_URL || API_URL
+      : API_URL;
+
+  const response = await fetch(`${apiUrl}${endpoint}`, {
     method,
     headers: {
       'Content-Type': 'application/json',

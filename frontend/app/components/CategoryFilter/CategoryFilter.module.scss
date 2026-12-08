@@ -1,0 +1,38 @@
+@use '../../styles/variables' as *;
+
+.filters {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 4px 0 10px;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  a {
+    flex-shrink: 0;
+    padding: 8px 16px;
+    color: $color-text-secondary;
+    background-color: $color-surface;
+    border: 1px solid $color-border;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+
+    &:hover {
+      color: $color-primary;
+      border-color: $color-primary;
+    }
+
+    &[aria-current='page'] {
+      color: #fff;
+      background-color: $color-primary;
+      border-color: $color-primary;
+    }
+  }
+}

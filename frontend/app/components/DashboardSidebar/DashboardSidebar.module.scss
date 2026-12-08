@@ -1,0 +1,46 @@
+@use '../../styles/variables' as *;
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 28px 20px;
+  background-color: $color-surface;
+}
+
+.heading {
+  margin-bottom: 20px;
+  color: $color-text-secondary;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.categoryList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.categoryLink {
+  display: block;
+  padding: 11px 14px;
+  color: $color-text-secondary;
+  border-radius: $radius-md;
+  font-size: 14px;
+  font-weight: 500;
+  text-transform: capitalize;
+  transition: background-color 0.2s ease, color 0.2s ease;
+
+  &:hover {
+    color: $color-primary;
+    background-color: rgba(99, 102, 241, 0.06);
+  }
+}
+
+.active {
+  color: $color-primary;
+  background-color: rgba(99, 102, 241, 0.1);
+  font-weight: 600;
+}
