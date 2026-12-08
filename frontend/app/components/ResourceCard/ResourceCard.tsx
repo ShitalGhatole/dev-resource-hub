@@ -8,6 +8,13 @@ interface ResourceCardProps {
 export default function ResourceCard({ resource }: ResourceCardProps) {
   const domain = new URL(resource.url).hostname.replace(/^www\./, '');
 
+  const createdAt = new Intl.DateTimeFormat('en', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(new Date(resource.createdAt));
+
   // Temporary placeholder values until likes and views are implemented.
   const likes = 12;
   const views = 48;
@@ -15,7 +22,15 @@ export default function ResourceCard({ resource }: ResourceCardProps) {
   return (
     <article className={styles.card}>
       <div className={styles.header}>
-        <h2 className={styles.title}>{resource.title}</h2>
+        <h2 className={styles.title}>
+          <a
+            href={resource.url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {resource.title}
+          </a>
+        </h2>
 
         <a
           href={resource.url}
@@ -40,6 +55,11 @@ export default function ResourceCard({ resource }: ResourceCardProps) {
           ))}
         </ul>
       )}
+
+      <div className={styles.metadata}>
+        <span>{resource.user.name || 'Unknown author'}</span>
+        <span>{createdAt}</span>
+      </div>
 
       <div className={styles.stats}>
         <span>♡ {likes}</span>

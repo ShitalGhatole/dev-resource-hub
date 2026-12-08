@@ -1,25 +1,15 @@
+@use '../../styles/variables' as *;
 
-import type { Resource } from '../../lib/types/resource';
-import ResourceCard from './ResourceCard';
+.resourceList {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
 
-interface ResourceListProps {
-  resources: Resource[];
-}
-
-export default function ResourceList({ resources }: ResourceListProps) {
-  if (resources.length === 0) {
-    return (
-      <p>
-        No resources found.
-      </p>
-    );
+  @media (min-width: $breakpoint-md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  return (
-    <div>
-      {resources.map((resource) => (
-        <ResourceCard key={resource.id} resource={resource} />
-      ))}
-    </div>
-  );
+  @media (min-width: $breakpoint-xl) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
