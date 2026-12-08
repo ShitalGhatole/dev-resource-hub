@@ -1,14 +1,13 @@
 import { getResources } from '../lib/api/resources';
 import { getTags } from '../lib/api/tags';
 import type { Resource, Tag } from '../lib/types/resource';
-
-import DashboardLayout from './components/DashboardLayout/DashboardLayout';
+import CategoryFilter from './components/CategoryFilter/CategoryFilter';
 import DashboardHeader from './components/DashboardHeader/DashboardHeader';
+import DashboardLayout from './components/DashboardLayout/DashboardLayout';
 import DashboardSidebar from './components/DashboardSidebar/DashboardSidebar';
 import MobileBottomNav from './components/MobileBottomNav/MobileBottomNav';
-import SearchBar from './components/SearchBar/SearchBar';
-import CategoryFilter from './components/CategoryFilter/CategoryFilter';
 import ResourceList from './components/ResourceList/ResourceList';
+import SearchBar from './components/SearchBar/SearchBar';
 
 interface HomeProps {
   searchParams: Promise<{
@@ -27,14 +26,22 @@ export default async function Home({ searchParams }: HomeProps) {
   let tags: Tag[] = [];
   let errorMessage = '';
 
-  try {
-    [resources, tags] = await Promise.all([
-      getResources(search, selectedTag),
-      getTags(),
-    ]);
-  } catch (error) {
-    console.error('Failed to fetch dashboard data:', error);
+  const [resourcesResult, tagsResult] = await Promise.allSettled([
+    getResources(search, selectedTag),
+    getTags(),
+  ]);
+
+  if (resourcesResult.status === 'fulfilled') {
+    resources = resourcesResult.value;
+  } else {
+    console.error('Failed to fetch resources:', resourcesResult.reason);
     errorMessage = 'Unable to load resources. Please try again later.';
+  }
+
+  if (tagsResult.status === 'fulfilled') {
+    tags = tagsResult.value;
+  } else {
+    console.error('Failed to fetch tags:', tagsResult.reason);
   }
 
   return (
