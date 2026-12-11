@@ -8,6 +8,9 @@ import DashboardSidebar from './components/DashboardSidebar/DashboardSidebar';
 import MobileBottomNav from './components/MobileBottomNav/MobileBottomNav';
 import ResourceList from './components/ResourceList/ResourceList';
 import SearchBar from './components/SearchBar/SearchBar';
+import { cookies } from 'next/headers';
+import { getCurrentUser } from '../lib/api/auth';
+import type { User } from '../lib/types/auth';
 
 interface HomeProps {
   searchParams: Promise<{
@@ -26,10 +29,17 @@ export default async function Home({ searchParams }: HomeProps) {
   let tags: Tag[] = [];
   let errorMessage = '';
 
-  const [resourcesResult, tagsResult] = await Promise.allSettled([
-    getResources(search, selectedTag),
-    getTags(),
-  ]);
+  const cookieStore = await cookies();
+  const token = cookieStore.get('token')?.value;
+
+  let user: User | null = null;
+
+  const [resourcesResult, tagsResult, userResult] =
+    await Promise.allSettled([
+      getResources(search, selectedTag),
+      getTags(),
+      token ? getCurrentUser(token) : Promise.resolve(null),
+    ]);
 
   if (resourcesResult.status === 'fulfilled') {
     resources = resourcesResult.value;
@@ -44,12 +54,17 @@ export default async function Home({ searchParams }: HomeProps) {
     console.error('Failed to fetch tags:', tagsResult.reason);
   }
 
+  if (userResult.status === 'fulfilled' && userResult.value) {
+    user = userResult.value.user;
+  }
+
   return (
     <>
       <DashboardLayout
         header={
           <DashboardHeader
             searchBar={<SearchBar defaultValue={search} />}
+            user={user}
           />
         }
         sidebar={
