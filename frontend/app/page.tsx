@@ -83,7 +83,7 @@ export default async function Home({ searchParams }: HomeProps) {
         {errorMessage ? (
           <p role="alert">{errorMessage}</p>
         ) : (
-          <ResourceList resources={resources} />
+          <ResourceList resources={resources} user={user} />
         )}
       </DashboardLayout>
 

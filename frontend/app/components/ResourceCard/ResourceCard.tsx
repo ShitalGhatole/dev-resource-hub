@@ -1,12 +1,19 @@
 import type { Resource } from '../../../lib/types/resource';
 import styles from './ResourceCard.module.scss';
+import type { User } from '../../../lib/types/auth';
+import ResourceActions from '../ResourceActions/ResourceActions';
 
 interface ResourceCardProps {
   resource: Resource;
+  user: User | null;
 }
 
-export default function ResourceCard({ resource }: ResourceCardProps) {
-  const domain = new URL(resource.url).hostname.replace(/^www\./, '');
+export default function ResourceCard({ resource, user }: ResourceCardProps) {
+  const canManage =
+    user !== null &&
+    (user.id === resource.userId || user.role === 'SUPER_ADMIN');
+  
+    const domain = new URL(resource.url).hostname.replace(/^www\./, '');
 
   const createdAt = new Intl.DateTimeFormat('en', {
     day: 'numeric',
@@ -65,6 +72,8 @@ export default function ResourceCard({ resource }: ResourceCardProps) {
         <span>♡ {likes}</span>
         <span>◉ {views}</span>
       </div>
+
+      {canManage && <ResourceActions resourceId={resource.id} />}
     </article>
   );
 }

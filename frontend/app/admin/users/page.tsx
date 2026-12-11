@@ -1,0 +1,24 @@
+import { cookies } from 'next/headers';
+import { redirect } from 'next/navigation';
+import { getCurrentUser } from '../../../lib/api/auth';
+import UserManagement from '../../components/UserManagement/UserManagement';
+
+export default async function AdminUsersPage() {
+  const token = (await cookies()).get('token')?.value;
+
+  if (!token) {
+    redirect('/login');
+  }
+
+  try {
+    const { user } = await getCurrentUser(token);
+
+    if (user.role !== 'SUPER_ADMIN') {
+      redirect('/');
+    }
+  } catch {
+    redirect('/login');
+  }
+
+  return <UserManagement />;
+}

@@ -59,3 +59,38 @@ export async function deactivateUser(
     });
   }
 }
+
+export async function getUsers(
+  request: FastifyRequest,
+  reply: FastifyReply
+) {
+  if (request.user.role !== 'SUPER_ADMIN') {
+    return reply.code(403).send({
+      message: 'Only Super Admins can view users',
+    });
+  }
+
+  try {
+    const users = await prisma.user.findMany({
+      select: {
+        id: true,
+        name: true,
+        email: true,
+        role: true,
+        isActive: true,
+        createdAt: true,
+      },
+      orderBy: {
+        createdAt: 'desc',
+      },
+    });
+
+    return reply.code(200).send({ users });
+  } catch (error) {
+    request.log.error(error);
+
+    return reply.code(500).send({
+      message: 'Failed to fetch users',
+    });
+  }
+}

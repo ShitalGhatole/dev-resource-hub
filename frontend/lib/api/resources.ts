@@ -1,4 +1,4 @@
-import { Resource, ResourceInput } from '../types/resource';
+import type { Resource, ResourceInput } from '../types/resource';
 import { apiRequest } from './client';
 
 export function getResources(search?: string, tag?: string) {
@@ -12,29 +12,36 @@ export function getResources(search?: string, tag?: string) {
   return apiRequest<Resource[]>(`/links${query ? `?${query}` : ''}`);
 }
 
-export function createResource(data: ResourceInput, token: string) {
-  return apiRequest<Resource>('/links', {
+export function createResource(data: ResourceInput) {
+  return fetch('/api/links', {
     method: 'POST',
-    token,
-    body: data,
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data),
+  }).then(async (response) => {
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.message);
+    return result as Resource;
   });
 }
 
-export function updateResource(
-  id: number,
-  data: Partial<ResourceInput>,
-  token: string
-) {
-  return apiRequest<Resource>(`/links/${id}`, {
+export function updateResource(id: number, data: Partial<ResourceInput>) {
+  return fetch(`/api/links/${id}`, {
     method: 'PUT',
-    token,
-    body: data,
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data),
+  }).then(async (response) => {
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.message);
+    return result as Resource;
   });
 }
 
-export function deleteResource(id: number, token: string) {
-  return apiRequest<{ message: string }>(`/links/${id}`, {
+export function deleteResource(id: number) {
+  return fetch(`/api/links/${id}`, {
     method: 'DELETE',
-    token,
+  }).then(async (response) => {
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.message);
+    return result as { message: string };
   });
 }

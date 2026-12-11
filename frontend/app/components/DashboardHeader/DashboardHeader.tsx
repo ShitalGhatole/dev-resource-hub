@@ -30,15 +30,12 @@ export default function DashboardHeader({
           ♧
         </span>
 
-        <button
-          type="button"
-          className={styles.addButton}
-          disabled
-          title="Coming soon"
-        >
-          <span aria-hidden="true">+</span>
-          <span>Add Resource</span>
-        </button>
+        {user && (
+          <Link href="/add-resource" className={styles.addButton}>
+            <span aria-hidden="true">+</span>
+            <span>Add Resource</span>
+          </Link>
+        )}
 
         {user ? (
           <>
