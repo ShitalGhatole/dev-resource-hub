@@ -39,10 +39,18 @@ export default function DashboardHeader({
 
         {user ? (
           <>
-            <div className={styles.profile} aria-label={user.name || user.email}>
+            <Link
+              href="/profile"
+              className={styles.profile}
+              aria-label="My profile"
+            >
               {user.name?.charAt(0).toUpperCase() ||
                 user.email.charAt(0).toUpperCase()}
-            </div>
+            </Link>
+
+            {user.role === 'SUPER_ADMIN' && (
+              <Link href="/admin/users">Manage Users</Link>
+            )}
 
             <LogoutButton />
           </>

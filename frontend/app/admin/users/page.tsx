@@ -10,14 +10,17 @@ export default async function AdminUsersPage() {
     redirect('/login');
   }
 
-  try {
-    const { user } = await getCurrentUser(token);
+  let user;
 
-    if (user.role !== 'SUPER_ADMIN') {
-      redirect('/');
-    }
+  try {
+    const response = await getCurrentUser(token);
+    user = response.user;
   } catch {
     redirect('/login');
+  }
+
+  if (user.role !== 'SUPER_ADMIN') {
+    redirect('/');
   }
 
   return <UserManagement />;
