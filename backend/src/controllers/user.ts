@@ -1,7 +1,7 @@
 import type { FastifyReply, FastifyRequest } from 'fastify';
 import { prisma } from '../database.js';
 
-interface UserParams {
+export interface UserParams {
   id: string;
 }
 

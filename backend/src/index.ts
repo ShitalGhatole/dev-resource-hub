@@ -6,6 +6,7 @@ import { authRoutes } from './routes/auth.js';
 import linkRoutes from './routes/link.js';
 import userRoutes from './routes/user.js';
 import tagsRoute from './routes/tags.js';
+import type { FastifyError } from 'fastify';
 
 // 1. Initialize Fastify with structured pino logger
 const fastify = Fastify({
@@ -67,7 +68,7 @@ if (process.env.NODE_ENV !== 'production') {
 }
 
 // 7. Global Centralized Error Handler
-fastify.setErrorHandler((error, request, reply) => {
+fastify.setErrorHandler((error: FastifyError, request, reply) => {
   request.log.error(error);
 
   // Fastify Schema Validation Error

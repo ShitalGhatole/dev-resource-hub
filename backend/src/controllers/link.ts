@@ -2,18 +2,18 @@
 import type { FastifyReply, FastifyRequest } from 'fastify';
 import { prisma } from '../database.js';
 
-interface LinkBody {
+export interface LinkBody {
   url?: string;
   title?: string;
   description?: string | null;
   tags?: string[];
 }
 
-interface LinkParams {
+export interface LinkParams {
   id: string;
 }
 
-interface LinkQuery {
+export interface LinkQuery {
   search?: string;
   tag?: string;
 }
