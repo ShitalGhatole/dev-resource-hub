@@ -68,16 +68,7 @@ export default async function Home({ searchParams }: HomeProps) {
           />
         }
         sidebar={
-          <DashboardSidebar
-            tags={tags}
-            selectedTag={selectedTag}
-          />
-        }
-        mobileFilters={
-          <CategoryFilter
-            tags={tags}
-            selectedTag={selectedTag}
-          />
+          <DashboardSidebar tags={tags} selectedTag={selectedTag} />
         }
       >
         {errorMessage ? (
@@ -87,7 +78,7 @@ export default async function Home({ searchParams }: HomeProps) {
         )}
       </DashboardLayout>
 
-      <MobileBottomNav />
+      <MobileBottomNav tags={tags} selectedTag={selectedTag} />
     </>
   );
 }

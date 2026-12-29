@@ -25,10 +25,6 @@ export default function DashboardLayout({
           {header}
         </header>
 
-        <div className={styles.mobileFilters}>
-          {mobileFilters}
-        </div>
-
         <main className={styles.main}>
           {children}
         </main>
