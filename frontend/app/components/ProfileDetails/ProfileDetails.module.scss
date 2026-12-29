@@ -1,0 +1,199 @@
+@use '../../styles/variables' as *;
+
+.profile {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 16px 100px;
+
+  @media (min-width: $breakpoint-lg) {
+    padding: 40px 32px;
+  }
+}
+
+.heading {
+  margin-bottom: 28px;
+
+  h1 {
+    margin: 0 0 8px;
+    font-size: 26px;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 0;
+    color: $color-text-secondary;
+    font-size: 14px;
+  }
+}
+
+.profileCard {
+  padding: 24px 20px;
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: 16px;
+  box-shadow: $shadow-md;
+
+  @media (min-width: $breakpoint-lg) {
+    padding: 32px;
+  }
+}
+
+.profileHeader {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.avatar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  color: $color-surface;
+  background: $color-primary;
+  border-radius: 50%;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.identity {
+  min-width: 0;
+
+  h2 {
+    margin: 0 0 5px;
+    font-size: 19px;
+    overflow-wrap: anywhere;
+  }
+
+  p {
+    margin: 0 0 8px;
+    color: $color-text-secondary;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+}
+
+.role {
+  display: inline-block;
+  padding: 4px 10px;
+  color: $color-primary;
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.divider {
+  height: 1px;
+  margin: 28px 0;
+  background: $color-border;
+}
+
+.sectionHeading {
+  margin-bottom: 20px;
+
+  h3 {
+    margin: 0;
+    font-size: 16px;
+  }
+}
+
+.infoGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+
+  @media (min-width: $breakpoint-md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+
+.infoItem {
+  min-width: 0;
+
+  span {
+    color: $color-text-secondary;
+    font-size: 12px;
+  }
+
+  p {
+    margin: 6px 0 0;
+    font-size: 14px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+}
+
+.status {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px !important;
+  font-weight: 600;
+}
+
+.active {
+  color: #16803c;
+  background: #e8f7ed;
+}
+
+.inactive {
+  color: #b42318;
+  background: #fef0ef;
+}
+
+.dangerZone {
+  margin-top: 24px;
+  padding: 24px 20px;
+  border: 1px solid #f1c5c2;
+  border-radius: 16px;
+  background: $color-surface;
+
+  h3 {
+    margin: 0 0 8px;
+    color: #b42318;
+    font-size: 16px;
+  }
+
+  p {
+    margin: 0;
+    color: $color-text-secondary;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  @media (min-width: $breakpoint-lg) {
+    padding: 28px 32px;
+  }
+}
+
+.deactivateButton {
+  margin-top: 20px;
+  padding: 11px 16px;
+  color: #fff;
+  background: #c9362b;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+
+  &:hover:not(:disabled) {
+    background: #a92820;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.error {
+  margin-top: 12px !important;
+  color: #b42318 !important;
+}

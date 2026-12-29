@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import type { CurrentUser } from '../../../lib/types/auth';
 import { deactivateUser } from '../../../lib/api/users';
+import styles from './ProfileDetails.module.scss';
 
 interface ProfileDetailsProps {
   user: CurrentUser;
@@ -12,6 +13,16 @@ export default function ProfileDetails({ user }: ProfileDetailsProps) {
   const router = useRouter();
   const [error, setError] = useState('');
   const [isDeactivating, setIsDeactivating] = useState(false);
+
+  const initials = user.name
+    ? user.name
+        .trim()
+        .split(/\s+/)
+        .slice(0, 2)
+        .map((part) => part[0])
+        .join('')
+        .toUpperCase()
+    : user.email[0].toUpperCase();
 
   async function handleDeactivate() {
     const confirmed = window.confirm(
@@ -25,40 +36,108 @@ export default function ProfileDetails({ user }: ProfileDetailsProps) {
 
     try {
       await deactivateUser(user.id);
-
       await fetch('/api/auth/logout', { method: 'POST' });
 
       router.push('/');
       router.refresh();
     } catch (error) {
       setError(
-        error instanceof Error ? error.message : 'Unable to deactivate account'
+        error instanceof Error
+          ? error.message
+          : 'Unable to deactivate account'
       );
       setIsDeactivating(false);
     }
   }
 
   return (
-    <div>
-      <h1>My Profile</h1>
+    <div className={styles.profile}>
+      <div className={styles.heading}>
+        <div>
+          <h1>My Profile</h1>
+          <p>Manage your account information and settings.</p>
+        </div>
+      </div>
 
-      <p>Name: {user.name || 'Not provided'}</p>
-      <p>Email: {user.email}</p>
-      <p>Role: {user.role}</p>
-      <p>Account status: {user.isActive ? 'Active' : 'Deactivated'}</p>
-      <p>
-        Joined: {new Date(user.createdAt).toLocaleDateString()}
-      </p>
+      <section className={styles.profileCard}>
+        <div className={styles.profileHeader}>
+          <div className={styles.avatar} aria-hidden="true">
+            {initials}
+          </div>
 
-      {error && <p role="alert">{error}</p>}
+          <div className={styles.identity}>
+            <h2>{user.name || 'Welcome!'}</h2>
+            <p>{user.email}</p>
+            <span className={styles.role}>{user.role.replace('_', ' ')}</span>
+          </div>
+        </div>
 
-      <button
-        type="button"
-        onClick={handleDeactivate}
-        disabled={isDeactivating}
-      >
-        {isDeactivating ? 'Deactivating...' : 'Deactivate My Account'}
-      </button>
+        <div className={styles.divider} />
+
+        <div className={styles.sectionHeading}>
+          <h3>Account Information</h3>
+        </div>
+
+        <div className={styles.infoGrid}>
+          <div className={styles.infoItem}>
+            <span>Name</span>
+            <p>{user.name || 'Not provided'}</p>
+          </div>
+
+          <div className={styles.infoItem}>
+            <span>Email address</span>
+            <p>{user.email}</p>
+          </div>
+
+          <div className={styles.infoItem}>
+            <span>Account role</span>
+            <p>{user.role.replace('_', ' ')}</p>
+          </div>
+
+          <div className={styles.infoItem}>
+            <span>Account status</span>
+            <p>
+              <span
+                className={`${styles.status} ${
+                  user.isActive ? styles.active : styles.inactive
+                }`}
+              >
+                {user.isActive ? 'Active' : 'Deactivated'}
+              </span>
+            </p>
+          </div>
+
+          <div className={styles.infoItem}>
+            <span>Member since</span>
+            <p>{new Date(user.createdAt).toLocaleDateString()}</p>
+          </div>
+        </div>
+      </section>
+
+      <section className={styles.dangerZone}>
+        <div>
+          <h3>Deactivate account</h3>
+          <p>
+            Deactivating your account will prevent you from logging in.
+            Your shared resources will remain available.
+          </p>
+        </div>
+
+        {error && (
+          <p className={styles.error} role="alert">
+            {error}
+          </p>
+        )}
+
+        <button
+          type="button"
+          className={styles.deactivateButton}
+          onClick={handleDeactivate}
+          disabled={isDeactivating}
+        >
+          {isDeactivating ? 'Deactivating...' : 'Deactivate Account'}
+        </button>
+      </section>
     </div>
   );
 }
