@@ -4,6 +4,7 @@ import styles from './DashboardLayout.module.scss';
 interface DashboardLayoutProps {
   header: ReactNode;
   sidebar: ReactNode;
+  mobileFilters?: ReactNode;
   children: ReactNode;
 }
 
